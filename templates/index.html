@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Grammar Checker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            border-color: #4A90E2;
+        }
+        button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #357ABD;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eef9f2;
+            border-left: 5px solid #2ecc71;
+            border-radius: 4px;
+        }
+        .result-box h3 {
+            margin: 0 0 5px 0;
+            color: #27ae60;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        .result-box p {
+            margin: 0;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AI Grammar Checker</h2>
+    <p style="color: #666;">Type a messy sentence below and let python fix it via AI.</p>
+    
+    <form method="POST">
+        <textarea name="user_text" placeholder="Type something here like: 'he dont like apple'...">{{ original }}</textarea>
+        <button type="submit">Check Grammar ✨</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Corrected Version:</h3>
+        <p>{{ result }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
